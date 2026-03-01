@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -20,32 +22,32 @@ use PhpSpec\ObjectBehavior;
 
 class CollectionValidatorSpec extends ObjectBehavior
 {
-    function it_is_a_model_validator()
+    function it_is_a_model_validator(): void
     {
         $this->shouldImplement(ModelValidator::class);
     }
 
-    function it_supports_argument_collections(Argument $model)
+    function it_supports_argument_collections(Argument $model): void
     {
         $this->supports([$model])->shouldBe(true);
     }
 
-    function it_supports_constant_collections(Constant $model)
+    function it_supports_constant_collections(Constant $model): void
     {
         $this->supports([$model])->shouldBe(true);
     }
 
-    function it_supports_method_collections(Method $model)
+    function it_supports_method_collections(Method $model): void
     {
         $this->supports([$model])->shouldBe(true);
     }
 
-    function it_supports_property_collections(Property $model)
+    function it_supports_property_collections(Property $model): void
     {
         $this->supports([$model])->shouldBe(true);
     }
 
-    function it_does_not_support_empty_collections()
+    function it_does_not_support_empty_collections(): void
     {
         $this->supports([])->shouldBe(false);
     }

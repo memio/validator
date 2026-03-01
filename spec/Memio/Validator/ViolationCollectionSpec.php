@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -24,8 +26,8 @@ class ViolationCollectionSpec extends ObjectBehavior
 
     function it_raises_exception_if_it_has_any_violations(
         SomeViolation $someViolation,
-        SomeViolation $someOtherViolation
-    ) {
+        SomeViolation $someOtherViolation,
+    ): void {
         $someViolation->getMessage()->willReturn(self::FIRST_MESSAGE);
         $someOtherViolation->getMessage()->willReturn(self::SECOND_MESSAGE);
 
@@ -35,12 +37,12 @@ class ViolationCollectionSpec extends ObjectBehavior
         $this->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 
-    function it_does_not_raise_exception_if_it_has_no_violations()
+    function it_does_not_raise_exception_if_it_has_no_violations(): void
     {
         $this->raise();
     }
 
-    function it_ignores_none_violations(NoneViolation $noneViolation)
+    function it_ignores_none_violations(NoneViolation $noneViolation): void
     {
         $this->add($noneViolation);
 
@@ -49,8 +51,8 @@ class ViolationCollectionSpec extends ObjectBehavior
 
     function it_can_be_merged_with_other_collections(
         SomeViolation $someViolation,
-        ViolationCollection $violationCollection
-    ) {
+        ViolationCollection $violationCollection,
+    ): void {
         $someViolation->getMessage()->willReturn(self::FIRST_MESSAGE);
 
         $this->add($someViolation);

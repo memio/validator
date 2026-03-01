@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -23,17 +25,17 @@ class ObjectValidatorSpec extends ObjectBehavior
 {
     function let(
         CollectionValidator $collectionValidator,
-        MethodValidator $methodValidator
-    ) {
+        MethodValidator $methodValidator,
+    ): void {
         $this->beConstructedWith($collectionValidator, $methodValidator);
     }
 
-    function it_is_a_model_validator()
+    function it_is_a_model_validator(): void
     {
         $this->shouldImplement(ModelValidator::class);
     }
 
-    function it_supports_objects(Objekt $model)
+    function it_supports_objects(Objekt $model): void
     {
         $this->supports($model)->shouldBe(true);
     }
@@ -42,8 +44,8 @@ class ObjectValidatorSpec extends ObjectBehavior
         CollectionValidator $collectionValidator,
         MethodValidator $methodValidator,
         Objekt $model,
-        Method $method
-    ) {
+        Method $method,
+    ): void {
         $constants = [];
         $contracts = [];
         $methods = [$method];

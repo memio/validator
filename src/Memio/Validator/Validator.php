@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -15,7 +17,7 @@ use Memio\Validator\Exception\InvalidModelException;
 
 class Validator
 {
-    private $modelValidators = [];
+    private array $modelValidators = [];
 
     public function add(ModelValidator $modelValidator): void
     {
@@ -25,7 +27,7 @@ class Validator
     /**
      * @throws InvalidModelException If model is invalid
      */
-    public function validate($model)
+    public function validate($model): void
     {
         $violations = new ViolationCollection();
         foreach ($this->modelValidators as $modelValidator) {

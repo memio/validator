@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -13,7 +15,7 @@ namespace Memio\Validator;
 
 class ConstraintValidator
 {
-    private $constraints = [];
+    private array $constraints = [];
 
     public function add(Constraint $constraint): void
     {

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -24,17 +26,17 @@ class FileValidatorSpec extends ObjectBehavior
 {
     function let(
         ContractValidator $contractValidator,
-        ObjectValidator $objectValidator
-    ) {
+        ObjectValidator $objectValidator,
+    ): void {
         $this->beConstructedWith($contractValidator, $objectValidator);
     }
 
-    function it_is_a_model_validator()
+    function it_is_a_model_validator(): void
     {
         $this->shouldImplement(ModelValidator::class);
     }
 
-    function it_supports_contracts(File $model)
+    function it_supports_contracts(File $model): void
     {
         $this->supports($model)->shouldBe(true);
     }
@@ -42,12 +44,12 @@ class FileValidatorSpec extends ObjectBehavior
     function it_also_validates_contract(
         Contract $contract,
         ContractValidator $contractValidator,
-        File $model
-    ) {
+        File $model,
+    ): void {
         $violationCollection = new ViolationCollection();
 
         $contractValidator->validate($contract)->willReturn(
-            $violationCollection
+            $violationCollection,
         );
 
         $this->validate($model);
@@ -56,8 +58,8 @@ class FileValidatorSpec extends ObjectBehavior
     function it_also_validates_objekt(
         Objekt $objekt,
         ObjectValidator $objectValidator,
-        File $model
-    ) {
+        File $model,
+    ): void {
         $violationCollection = new ViolationCollection();
 
         $objectValidator->validate($objekt)->willReturn($violationCollection);
