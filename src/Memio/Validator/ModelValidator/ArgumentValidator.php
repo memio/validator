@@ -21,7 +21,7 @@ use Memio\Validator\ViolationCollection;
 
 class ArgumentValidator implements ModelValidator
 {
-    private ConstraintValidator $constraintValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct()
     {

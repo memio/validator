@@ -15,6 +15,7 @@ namespace Memio\Validator\ModelValidator;
 
 use Memio\Model\Argument;
 use Memio\Model\Constant;
+use Memio\Model\EnumCase;
 use Memio\Model\Method;
 use Memio\Model\Property;
 use Memio\Validator\Constraint;
@@ -24,7 +25,7 @@ use Memio\Validator\ViolationCollection;
 
 class CollectionValidator implements ModelValidator
 {
-    private ConstraintValidator $constraintValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct()
     {
@@ -45,7 +46,8 @@ class CollectionValidator implements ModelValidator
 
         return
             $firstElement instanceof Argument || $firstElement instanceof Constant
-            || $firstElement instanceof Method || $firstElement instanceof Property
+            || $firstElement instanceof EnumCase || $firstElement instanceof Method
+            || $firstElement instanceof Property
         ;
     }
 

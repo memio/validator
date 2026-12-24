@@ -21,11 +21,12 @@ use Memio\Validator\ViolationCollection;
 
 class ContractValidator implements ModelValidator
 {
-    private ConstraintValidator $constraintValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct(
-        private CollectionValidator $collectionValidator,
-        private MethodValidator $methodValidator,
+        private readonly CollectionValidator $collectionValidator,
+        private readonly MethodValidator $methodValidator,
+        private readonly ConstantValidator $constantValidator = new ConstantValidator(),
     ) {
         $this->constraintValidator = new ConstraintValidator();
     }
@@ -47,6 +48,9 @@ class ContractValidator implements ModelValidator
         }
         $violationCollection = $this->constraintValidator->validate($model);
         $violationCollection->merge($this->collectionValidator->validate($model->constants));
+        foreach ($model->constants as $constant) {
+            $violationCollection->merge($this->constantValidator->validate($constant));
+        }
         $violationCollection->merge($this->collectionValidator->validate($model->contracts));
         $methods = $model->methods;
         $violationCollection->merge($this->collectionValidator->validate($methods));

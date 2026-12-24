@@ -14,10 +14,12 @@ declare(strict_types=1);
 namespace spec\Memio\Validator\ModelValidator;
 
 use Memio\Model\Contract;
+use Memio\Model\Enum;
 use Memio\Model\File;
 use Memio\Model\Objekt;
 use Memio\Validator\ModelValidator;
 use Memio\Validator\ModelValidator\ContractValidator;
+use Memio\Validator\ModelValidator\EnumValidator;
 use Memio\Validator\ModelValidator\ObjectValidator;
 use Memio\Validator\ViolationCollection;
 use PhpSpec\ObjectBehavior;
@@ -65,5 +67,19 @@ class FileValidatorSpec extends ObjectBehavior
         $objectValidator->validate($objekt)->willReturn($violationCollection);
 
         $this->validate($model);
+    }
+
+    function it_also_validates_enum(
+        ContractValidator $contractValidator,
+        EnumValidator $enumValidator,
+        ObjectValidator $objectValidator,
+    ): void {
+        $enum = new Enum('Vendor\Project\MyEnum');
+        $file = (new File('src/Vendor/Project/MyEnum.php'))->setStructure($enum);
+        $this->beConstructedWith($contractValidator, $objectValidator, $enumValidator);
+
+        $enumValidator->validate($enum)->shouldBeCalled()->willReturn(new ViolationCollection());
+
+        $this->validate($file);
     }
 }

@@ -21,11 +21,11 @@ use Memio\Validator\ViolationCollection;
 
 class MethodValidator implements ModelValidator
 {
-    private ConstraintValidator $constraintValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct(
-        private ArgumentValidator $argumentValidator,
-        private CollectionValidator $collectionValidator,
+        private readonly ArgumentValidator $argumentValidator,
+        private readonly CollectionValidator $collectionValidator,
     ) {
         $this->constraintValidator = new ConstraintValidator();
     }

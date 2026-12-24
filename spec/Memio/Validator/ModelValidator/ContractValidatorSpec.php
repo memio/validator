@@ -13,11 +13,17 @@ declare(strict_types=1);
 
 namespace spec\Memio\Validator\ModelValidator;
 
+use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\Method;
+use Memio\Validator\Constraint;
+use Memio\Validator\Exception\InvalidModelException;
 use Memio\Validator\ModelValidator;
+use Memio\Validator\ModelValidator\ArgumentValidator;
 use Memio\Validator\ModelValidator\CollectionValidator;
+use Memio\Validator\ModelValidator\ConstantValidator;
 use Memio\Validator\ModelValidator\MethodValidator;
+use Memio\Validator\Violation\SomeViolation;
 use Memio\Validator\ViolationCollection;
 use PhpSpec\ObjectBehavior;
 
@@ -61,5 +67,22 @@ class ContractValidatorSpec extends ObjectBehavior
         $methodValidator->validate($method)->willReturn($violationCollection4);
 
         $this->validate($model);
+    }
+
+    function it_also_validates_constants(Constraint $constraint): void
+    {
+        $child = new Constant('MY_CONSTANT', '1');
+        $constraint->validate($child)->willReturn(new SomeViolation('Invalid constant'));
+        $childValidator = new ConstantValidator();
+        $childValidator->add($constraint->getWrappedObject());
+        $collectionValidator = new CollectionValidator();
+        $this->beConstructedWith(
+            $collectionValidator,
+            new MethodValidator(new ArgumentValidator(), $collectionValidator),
+            $childValidator,
+        );
+
+        $this->validate((new Contract('Vendor\Project\MyStructure'))->addConstant($child))
+            ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 }

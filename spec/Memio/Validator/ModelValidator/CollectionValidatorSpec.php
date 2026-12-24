@@ -15,6 +15,7 @@ namespace spec\Memio\Validator\ModelValidator;
 
 use Memio\Model\Argument;
 use Memio\Model\Constant;
+use Memio\Model\EnumCase;
 use Memio\Model\Method;
 use Memio\Model\Property;
 use Memio\Validator\ModelValidator;
@@ -33,6 +34,11 @@ class CollectionValidatorSpec extends ObjectBehavior
     }
 
     function it_supports_constant_collections(Constant $model): void
+    {
+        $this->supports([$model])->shouldBe(true);
+    }
+
+    function it_supports_enum_case_collections(EnumCase $model): void
     {
         $this->supports([$model])->shouldBe(true);
     }

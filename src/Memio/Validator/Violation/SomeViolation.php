@@ -17,7 +17,7 @@ use Memio\Validator\Violation;
 
 class SomeViolation implements Violation
 {
-    public function __construct(private string $message)
+    public function __construct(private readonly string $message)
     {
     }
 

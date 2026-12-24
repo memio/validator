@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 4.0.0-alpha3: PHP 8.1 requirement, enum support
+
+Dropped support for PHP <8.1
+
+* added `ConstantValidator` and `PropertyValidator`, optional in `ContractValidator` and `ObjectValidator`
+* added `EnumValidator`, optional in `FileValidator`
+* added `EnumCase` support in `CollectionValidator`
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+
 ## 4.0.0-alpha2: PHP 8.0 requirement
 
 Dropped support for PHP <8.0
