@@ -1,18 +1,11 @@
 # CHANGELOG
 
-## 4.0.0-alpha2: PHP 8.0 requirement
+## 4.0.0: PHP 8.0 requirement
 
 Dropped support for PHP <8.0
 
-* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
-
-## 4.0.0-alpha1: PHP 7.4 requirement
-
-Dropped support for PHP <7.4
-
-Other upgrades:
-
 * upgraded memio/model (from ^3.0 to ^4.0)
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
 
 ## 3.0.2: Dockerised dev environment
 
