@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -16,7 +18,7 @@ use Memio\Validator\Violation\SomeViolation;
 
 class ViolationCollection
 {
-    private $violations = [];
+    private array $violations = [];
 
     public function add(Violation $violation): void
     {
@@ -29,14 +31,14 @@ class ViolationCollection
     {
         $this->violations = array_merge(
             $this->violations,
-            $violationCollection->violations
+            $violationCollection->violations,
         );
     }
 
     /**
      * @throws InvalidModelException If model is invalid
      */
-    public function raise()
+    public function raise(): void
     {
         if (!empty($this->violations)) {
             throw new InvalidModelException($this->violations);

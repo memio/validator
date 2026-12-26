@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -20,15 +22,15 @@ use PhpSpec\ObjectBehavior;
 
 class ValidatorSpec extends ObjectBehavior
 {
-    function let(ModelValidator $modelValidator)
+    function let(ModelValidator $modelValidator): void
     {
         $this->add($modelValidator);
     }
 
     function it_is_silent_if_no_model_validator_supports_the_given_model(
         Argument $model,
-        ModelValidator $modelValidator
-    ) {
+        ModelValidator $modelValidator,
+    ): void {
         $modelValidator->supports($model)->willReturn(false);
 
         $this->validate($model);
@@ -36,8 +38,8 @@ class ValidatorSpec extends ObjectBehavior
 
     function it_is_silent_with_valid_models(
         Argument $model,
-        ModelValidator $modelValidator
-    ) {
+        ModelValidator $modelValidator,
+    ): void {
         $violationCollection = new ViolationCollection();
 
         $modelValidator->supports($model)->willReturn(true);
@@ -48,8 +50,8 @@ class ValidatorSpec extends ObjectBehavior
 
     function it_throws_an_exception_when_a_model_validator_fails(
         Argument $model,
-        ModelValidator $modelValidator
-    ) {
+        ModelValidator $modelValidator,
+    ): void {
         $violationCollection = new ViolationCollection();
         $violationCollection->add(new SomeViolation('Invalid model'));
 
@@ -57,7 +59,7 @@ class ValidatorSpec extends ObjectBehavior
         $modelValidator->validate($model)->willReturn($violationCollection);
 
         $this->shouldThrow(
-            InvalidModelException::class
+            InvalidModelException::class,
         )->duringValidate($model);
     }
 }

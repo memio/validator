@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -12,6 +14,7 @@
 namespace Memio\Validator\ModelValidator;
 
 use Memio\Model\Contract;
+use Memio\Model\Enum;
 use Memio\Model\File;
 use Memio\Model\Objekt;
 use Memio\Validator\Constraint;
@@ -21,17 +24,13 @@ use Memio\Validator\ViolationCollection;
 
 class FileValidator implements ModelValidator
 {
-    private $constraintValidator;
-    private $contractValidator;
-    private $objectValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct(
-        ContractValidator $contractValidator,
-        ObjectValidator $objectValidator
+        private readonly ContractValidator $contractValidator,
+        private readonly ObjectValidator $objectValidator,
+        private readonly ?EnumValidator $enumValidator = null,
     ) {
-        $this->contractValidator = $contractValidator;
-        $this->objectValidator = $objectValidator;
-
         $this->constraintValidator = new ConstraintValidator();
     }
 
@@ -54,6 +53,9 @@ class FileValidator implements ModelValidator
         $structure = $model->structure;
         if ($structure instanceof Contract) {
             $violationCollection->merge($this->contractValidator->validate($structure));
+        }
+        if ($structure instanceof Enum && null !== $this->enumValidator) {
+            $violationCollection->merge($this->enumValidator->validate($structure));
         }
         if ($structure instanceof Objekt) {
             $violationCollection->merge($this->objectValidator->validate($structure));

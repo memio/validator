@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -25,8 +27,8 @@ class ConstraintValidatorSpec extends ObjectBehavior
 
     function let(
         Constraint $firstConstraint,
-        Constraint $secondConstraint
-    ) {
+        Constraint $secondConstraint,
+    ): void {
         $this->add($firstConstraint);
         $this->add($secondConstraint);
     }
@@ -36,8 +38,8 @@ class ConstraintValidatorSpec extends ObjectBehavior
         Constraint $firstConstraint,
         Constraint $secondConstraint,
         NoneViolation $noneViolation1,
-        NoneViolation $noneViolation2
-    ) {
+        NoneViolation $noneViolation2,
+    ): void {
         $firstConstraint->validate($model)->willReturn($noneViolation1);
         $secondConstraint->validate($model)->willReturn($noneViolation2);
 
@@ -49,14 +51,14 @@ class ConstraintValidatorSpec extends ObjectBehavior
         Constraint $firstConstraint,
         Constraint $secondConstraint,
         NoneViolation $noneViolation,
-        SomeViolation $someViolation
-    ) {
+        SomeViolation $someViolation,
+    ): void {
         $someViolation->getMessage()->willReturn(self::FIRST_VIOLATION);
         $firstConstraint->validate($model)->willReturn($noneViolation);
         $secondConstraint->validate($model)->willReturn($someViolation);
 
         $this->validate($model)->shouldThrow(
-            InvalidModelException::class
+            InvalidModelException::class,
         )->duringRaise();
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -16,12 +18,12 @@ use PhpSpec\ObjectBehavior;
 
 class NoneViolationSpec extends ObjectBehavior
 {
-    function it_is_a_violation()
+    function it_is_a_violation(): void
     {
         $this->shouldHaveType(Violation::class);
     }
 
-    function it_never_has_a_message()
+    function it_never_has_a_message(): void
     {
         $this->getMessage()->shouldBe('');
     }

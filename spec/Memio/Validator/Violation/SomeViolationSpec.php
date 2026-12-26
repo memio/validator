@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -18,17 +20,17 @@ class SomeViolationSpec extends ObjectBehavior
 {
     const MESSAGE = 'Model is invalid';
 
-    function let()
+    function let(): void
     {
         $this->beConstructedWith(self::MESSAGE);
     }
 
-    function it_is_a_violation()
+    function it_is_a_violation(): void
     {
         $this->shouldHaveType(Violation::class);
     }
 
-    function it_has_a_message()
+    function it_has_a_message(): void
     {
         $this->getMessage()->shouldBe(self::MESSAGE);
     }

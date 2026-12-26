@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -15,11 +17,8 @@ use Memio\Validator\Violation;
 
 class SomeViolation implements Violation
 {
-    private $message;
-
-    public function __construct(string $message)
+    public function __construct(private readonly string $message)
     {
-        $this->message = $message;
     }
 
     public function getMessage(): string

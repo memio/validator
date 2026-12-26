@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -19,17 +21,12 @@ use Memio\Validator\ViolationCollection;
 
 class MethodValidator implements ModelValidator
 {
-    private $argumentValidator;
-    private $collectionValidator;
-    private $constraintValidator;
+    private readonly ConstraintValidator $constraintValidator;
 
     public function __construct(
-        ArgumentValidator $argumentValidator,
-        CollectionValidator $collectionValidator
+        private readonly ArgumentValidator $argumentValidator,
+        private readonly CollectionValidator $collectionValidator,
     ) {
-        $this->argumentValidator = $argumentValidator;
-        $this->collectionValidator = $collectionValidator;
-
         $this->constraintValidator = new ConstraintValidator();
     }
 

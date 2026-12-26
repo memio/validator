@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/validator package.
  *
@@ -11,11 +13,19 @@
 
 namespace spec\Memio\Validator\ModelValidator;
 
+use Memio\Model\Constant;
 use Memio\Model\Method;
 use Memio\Model\Objekt;
+use Memio\Model\Property;
+use Memio\Validator\Constraint;
+use Memio\Validator\Exception\InvalidModelException;
 use Memio\Validator\ModelValidator;
+use Memio\Validator\ModelValidator\ArgumentValidator;
 use Memio\Validator\ModelValidator\CollectionValidator;
+use Memio\Validator\ModelValidator\ConstantValidator;
 use Memio\Validator\ModelValidator\MethodValidator;
+use Memio\Validator\ModelValidator\PropertyValidator;
+use Memio\Validator\Violation\SomeViolation;
 use Memio\Validator\ViolationCollection;
 use PhpSpec\ObjectBehavior;
 
@@ -23,17 +33,17 @@ class ObjectValidatorSpec extends ObjectBehavior
 {
     function let(
         CollectionValidator $collectionValidator,
-        MethodValidator $methodValidator
-    ) {
+        MethodValidator $methodValidator,
+    ): void {
         $this->beConstructedWith($collectionValidator, $methodValidator);
     }
 
-    function it_is_a_model_validator()
+    function it_is_a_model_validator(): void
     {
         $this->shouldImplement(ModelValidator::class);
     }
 
-    function it_supports_objects(Objekt $model)
+    function it_supports_objects(Objekt $model): void
     {
         $this->supports($model)->shouldBe(true);
     }
@@ -42,8 +52,8 @@ class ObjectValidatorSpec extends ObjectBehavior
         CollectionValidator $collectionValidator,
         MethodValidator $methodValidator,
         Objekt $model,
-        Method $method
-    ) {
+        Method $method,
+    ): void {
         $constants = [];
         $contracts = [];
         $methods = [$method];
@@ -62,5 +72,40 @@ class ObjectValidatorSpec extends ObjectBehavior
         $methodValidator->validate($method)->willReturn($violationCollection5);
 
         $this->validate($model);
+    }
+
+    function it_also_validates_constants(Constraint $constraint): void
+    {
+        $child = new Constant('MY_CONSTANT', '1');
+        $constraint->validate($child)->willReturn(new SomeViolation('Invalid constant'));
+        $childValidator = new ConstantValidator();
+        $childValidator->add($constraint->getWrappedObject());
+        $collectionValidator = new CollectionValidator();
+        $this->beConstructedWith(
+            $collectionValidator,
+            new MethodValidator(new ArgumentValidator(), $collectionValidator),
+            $childValidator,
+        );
+
+        $this->validate((new Objekt('Vendor\Project\MyStructure'))->addConstant($child))
+            ->shouldThrow(InvalidModelException::class)->duringRaise();
+    }
+
+    function it_also_validates_properties(Constraint $constraint): void
+    {
+        $child = new Property('myProperty');
+        $constraint->validate($child)->willReturn(new SomeViolation('Invalid property'));
+        $childValidator = new PropertyValidator();
+        $childValidator->add($constraint->getWrappedObject());
+        $collectionValidator = new CollectionValidator();
+        $this->beConstructedWith(
+            $collectionValidator,
+            new MethodValidator(new ArgumentValidator(), $collectionValidator),
+            new ConstantValidator(),
+            $childValidator,
+        );
+
+        $this->validate((new Objekt('Vendor\Project\MyStructure'))->addProperty($child))
+            ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 }
