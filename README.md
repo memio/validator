@@ -12,7 +12,7 @@ A validator library for Memio: allows to define `Constraints` to check if the bu
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-$ composer require memio/validator:^4.3
+$ composer require memio/validator:^4.4
 ```
 
 ## Example

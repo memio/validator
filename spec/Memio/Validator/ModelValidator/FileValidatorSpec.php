@@ -77,7 +77,7 @@ class FileValidatorSpec extends ObjectBehavior
         ObjectValidator $objectValidator,
     ): void {
         $enum = new Enum('Vendor\Project\MyEnum');
-        $file = (new File('src/Vendor/Project/MyEnum.php'))->setStructure($enum);
+        $file = new File('src/Vendor/Project/MyEnum.php')->setStructure($enum);
         $this->beConstructedWith($contractValidator, $objectValidator, $enumValidator);
 
         $enumValidator->validate($enum)->shouldBeCalled()->willReturn(new ViolationCollection());
@@ -91,7 +91,7 @@ class FileValidatorSpec extends ObjectBehavior
         ObjectValidator $objectValidator,
     ): void {
         $mixin = new Mixin('Vendor\Project\HasName');
-        $file = (new File('src/Vendor/Project/HasName.php'))->setStructure($mixin);
+        $file = new File('src/Vendor/Project/HasName.php')->setStructure($mixin);
         $this->beConstructedWith($contractValidator, $objectValidator, null, $mixinValidator);
 
         $mixinValidator->validate($mixin)->shouldBeCalled()->willReturn(new ViolationCollection());

@@ -77,7 +77,7 @@ class MixinValidatorSpec extends ObjectBehavior
         $constraint->validate($child)->willReturn(new SomeViolation('Invalid constant'));
         $this->constantValidator->add($constraint->getWrappedObject());
 
-        $this->validate((new Mixin('Vendor\Project\HasName'))->addConstant($child))
+        $this->validate(new Mixin('Vendor\Project\HasName')->addConstant($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 
@@ -87,7 +87,7 @@ class MixinValidatorSpec extends ObjectBehavior
         $constraint->validate($child)->willReturn(new SomeViolation('Invalid property'));
         $this->propertyValidator->add($constraint->getWrappedObject());
 
-        $this->validate((new Mixin('Vendor\Project\HasName'))->addProperty($child))
+        $this->validate(new Mixin('Vendor\Project\HasName')->addProperty($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 
@@ -97,7 +97,7 @@ class MixinValidatorSpec extends ObjectBehavior
         $constraint->validate($child)->willReturn(new SomeViolation('Invalid method'));
         $this->methodValidator->add($constraint->getWrappedObject());
 
-        $this->validate((new Mixin('Vendor\Project\HasName'))->addMethod($child))
+        $this->validate(new Mixin('Vendor\Project\HasName')->addMethod($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 }

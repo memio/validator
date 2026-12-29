@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement, interface property support
+
+Dropped support for PHP <8.4
+
+* `ContractValidator` now also validates properties, with an optional `PropertyValidator`
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement, trait support
 
 Dropped support for PHP <8.3

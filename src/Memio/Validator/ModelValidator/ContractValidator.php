@@ -27,6 +27,7 @@ class ContractValidator implements ModelValidator
         private readonly CollectionValidator $collectionValidator,
         private readonly MethodValidator $methodValidator,
         private readonly ConstantValidator $constantValidator = new ConstantValidator(),
+        private readonly PropertyValidator $propertyValidator = new PropertyValidator(),
     ) {
         $this->constraintValidator = new ConstraintValidator();
     }
@@ -52,6 +53,10 @@ class ContractValidator implements ModelValidator
             $violationCollection->merge($this->constantValidator->validate($constant));
         }
         $violationCollection->merge($this->collectionValidator->validate($model->contracts));
+        $violationCollection->merge($this->collectionValidator->validate($model->properties));
+        foreach ($model->properties as $property) {
+            $violationCollection->merge($this->propertyValidator->validate($property));
+        }
         $methods = $model->methods;
         $violationCollection->merge($this->collectionValidator->validate($methods));
         foreach ($methods as $method) {

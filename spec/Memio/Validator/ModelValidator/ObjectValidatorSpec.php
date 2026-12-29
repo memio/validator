@@ -87,7 +87,7 @@ class ObjectValidatorSpec extends ObjectBehavior
             $childValidator,
         );
 
-        $this->validate((new Objekt('Vendor\Project\MyStructure'))->addConstant($child))
+        $this->validate(new Objekt('Vendor\Project\MyStructure')->addConstant($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 
@@ -105,7 +105,7 @@ class ObjectValidatorSpec extends ObjectBehavior
             $childValidator,
         );
 
-        $this->validate((new Objekt('Vendor\Project\MyStructure'))->addProperty($child))
+        $this->validate(new Objekt('Vendor\Project\MyStructure')->addProperty($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 }
