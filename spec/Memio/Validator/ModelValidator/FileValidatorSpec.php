@@ -16,10 +16,12 @@ namespace spec\Memio\Validator\ModelValidator;
 use Memio\Model\Contract;
 use Memio\Model\Enum;
 use Memio\Model\File;
+use Memio\Model\Mixin;
 use Memio\Model\Objekt;
 use Memio\Validator\ModelValidator;
 use Memio\Validator\ModelValidator\ContractValidator;
 use Memio\Validator\ModelValidator\EnumValidator;
+use Memio\Validator\ModelValidator\MixinValidator;
 use Memio\Validator\ModelValidator\ObjectValidator;
 use Memio\Validator\ViolationCollection;
 use PhpSpec\ObjectBehavior;
@@ -79,6 +81,20 @@ class FileValidatorSpec extends ObjectBehavior
         $this->beConstructedWith($contractValidator, $objectValidator, $enumValidator);
 
         $enumValidator->validate($enum)->shouldBeCalled()->willReturn(new ViolationCollection());
+
+        $this->validate($file);
+    }
+
+    function it_also_validates_mixin(
+        ContractValidator $contractValidator,
+        MixinValidator $mixinValidator,
+        ObjectValidator $objectValidator,
+    ): void {
+        $mixin = new Mixin('Vendor\Project\HasName');
+        $file = (new File('src/Vendor/Project/HasName.php'))->setStructure($mixin);
+        $this->beConstructedWith($contractValidator, $objectValidator, null, $mixinValidator);
+
+        $mixinValidator->validate($mixin)->shouldBeCalled()->willReturn(new ViolationCollection());
 
         $this->validate($file);
     }
