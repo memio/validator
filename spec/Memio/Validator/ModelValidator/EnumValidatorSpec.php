@@ -84,7 +84,7 @@ class EnumValidatorSpec extends ObjectBehavior
             $childValidator,
         );
 
-        $this->validate((new Enum('Vendor\Project\MyStructure'))->addConstant($child))
+        $this->validate(new Enum('Vendor\Project\MyStructure')->addConstant($child))
             ->shouldThrow(InvalidModelException::class)->duringRaise();
     }
 }
