@@ -17,7 +17,7 @@
         "Memio\\Validator\\": "src/Memio/Validator"
     }},
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "memio/model": "^4.3"
     },
     "require-dev": {
