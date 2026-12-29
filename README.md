@@ -26,16 +26,16 @@ the first thing we'll need to do is to write a `Constraint`:
 require __DIR__.'/vendor/autoload.php';
 
 use Memio\Validator\Constraint;
+use Memio\Validator\Violation;
 use Memio\Validator\Violation\NoneViolation;
 use Memio\Validator\Violation\SomeViolation;
 
 class ArgumentCannotBeScalar implements Constraint
 {
-    public function validate($model)
+    public function validate($model): Violation
     {
-        $type = $model->getType();
-        if (in_array($type, ['array', 'bool', 'callable', 'double', 'int', 'mixed', 'null', 'resource', 'string'], true)) {
-            return new SomeViolation(sprintf('Argument "%s" cannot be scalar', $model->getName()));
+        if (in_array($model->type->name, ['bool', 'float', 'int', 'string'], true)) {
+            return new SomeViolation(sprintf('Argument "%s" cannot be scalar', $model->name));
         }
 
         return new NoneViolation();
