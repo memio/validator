@@ -16,6 +16,7 @@ namespace Memio\Validator\ModelValidator;
 use Memio\Model\Contract;
 use Memio\Model\Enum;
 use Memio\Model\File;
+use Memio\Model\Mixin;
 use Memio\Model\Objekt;
 use Memio\Validator\Constraint;
 use Memio\Validator\ConstraintValidator;
@@ -30,6 +31,7 @@ class FileValidator implements ModelValidator
         private readonly ContractValidator $contractValidator,
         private readonly ObjectValidator $objectValidator,
         private readonly ?EnumValidator $enumValidator = null,
+        private readonly ?MixinValidator $mixinValidator = null,
     ) {
         $this->constraintValidator = new ConstraintValidator();
     }
@@ -56,6 +58,9 @@ class FileValidator implements ModelValidator
         }
         if ($structure instanceof Enum && null !== $this->enumValidator) {
             $violationCollection->merge($this->enumValidator->validate($structure));
+        }
+        if ($structure instanceof Mixin && null !== $this->mixinValidator) {
+            $violationCollection->merge($this->mixinValidator->validate($structure));
         }
         if ($structure instanceof Objekt) {
             $violationCollection->merge($this->objectValidator->validate($structure));

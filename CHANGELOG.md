@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 4.3.0: PHP 8.3 requirement, trait support
+
+Dropped support for PHP <8.3
+
+* added `MixinValidator`, optional in `FileValidator`
+* upgraded dev tooling to PHP 8.3 rules
+
 ## 4.2.0: PHP 8.2 requirement
 
 Dropped support for PHP <8.2
